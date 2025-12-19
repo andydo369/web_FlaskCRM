@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container">
+    <h1>Welcome, {{username}}!</h1>
+    <p>This is your dashboard</p>
+    <a href="{{url_for('logout')}}">Logout</a>
+</div>
+
+<div class="content">
+    {% if tasks|length < 1%}
+    <h4>All tasks completed! Create more below...</h4>
+    {% else %}
+    <table>
+        <tr>
+            <th>Task</th>
+            <th>Added</th>
+            <th>Actions</th>
+        </tr>
+        {% for task in tasks %}
+        <tr>
+            <td>{{task.content}}</td>
+            <td>{{task.date_created.strftime("%Y-%m-%d")}}</td>
+            <td>
+                <a href="/update/{{task.id}}">Update</a>
+                    <a href="/delete/{{task.id}}">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+    {%endif%}
+    <form action="{{url_for('dashboard')}}" method="POST">
+        <input type="text" name="content" id = "content">
+        <input type="submit" value="Add Task" id="add_btn">
+    </form>
+</div>
+
+{% endblock %}
